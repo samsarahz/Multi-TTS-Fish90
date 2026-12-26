@@ -1,4 +1,8 @@
-# Tavern Multi-TTS
+# Tavern Multi-TTS (Fish 90s)
+
+基于 [dreamdana88 的原版](https://github.com/dreamdana88/Multi-TTS) 修改。Fish Audio S3 Pro Free 试听与聊天合成的默认等待上限从 15 秒延长至 90 秒。其他档位和连接检查保持原样。
+
+安装前请先在扩展管理中停用原版，两者共用设置。建议将「生成与缓存」中的「同时生成数」设为 1。
 
 SillyTavern 第三方多引擎、多角色 TTS 扩展，支持 **MiniMax**、**Fish Audio**、**IndexTTS 2.5** 和 **Local-GSVI**。
 
@@ -6,7 +10,7 @@ SillyTavern 第三方多引擎、多角色 TTS 扩展，支持 **MiniMax**、**F
 
 在 SillyTavern 中打开 **扩展 → 安装扩展**，粘贴仓库地址：
 
-<https://github.com/dreamdana88/Multi-TTS>
+<https://github.com/samsarahz/Multi-TTS-Fish90>
 
 安装完成后刷新页面，在扩展设置中找到 **Tavern Multi-TTS**。
 

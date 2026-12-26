@@ -218,6 +218,23 @@ describe('Fish Audio adapter', () => {
     });
   });
 
+  it('allows free synthesis to queue past the default timeout', async () => {
+    vi.useFakeTimers();
+    try {
+      const adapter = createFishAudioAdapter({
+        fetchImpl: async () => new Promise<Response>(() => undefined),
+      });
+      const pending = adapter.synthesize(sampleRequest({ timeoutMs: 15000 }));
+      const result = expect(pending).rejects.toMatchObject({ code: 'timeout' });
+      await vi.advanceTimersByTimeAsync(89999);
+      expect(vi.getTimerCount()).toBe(1);
+      await vi.advanceTimersByTimeAsync(1);
+      await result;
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('sanitizes network failures and keeps timeout and cancellation distinct', async () => {
     const fetch_impl = vi
       .fn<typeof fetch>(async () => new Promise<Response>(() => undefined))

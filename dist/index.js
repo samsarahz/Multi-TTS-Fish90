@@ -5031,7 +5031,7 @@ function Wu(e) {
         t,
         f ? Fu() : sa,
         { ...d, signal: i.signal },
-        i.timeoutMs
+        !f && i.model === "s3-pro-free" && i.timeoutMs === 15e3 ? 9e4 : i.timeoutMs
       ), !g.ok) {
         const y = await Hu(g, i), E = Bu(g.status, o);
         throw new O(

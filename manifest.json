@@ -1,5 +1,5 @@
 {
-  "display_name": "Tavern Multi-TTS",
+  "display_name": "Tavern Multi-TTS (Fish 90s)",
   "loading_order": 50,
   "requires": [],
   "optional": [],
@@ -8,7 +8,7 @@
   "css": "dist/index.css",
   "author": "dreamdana88",
   "version": "1.0.0",
-  "homePage": "https://github.com/dreamdana88/Multi-TTS",
+  "homePage": "https://github.com/samsarahz/Multi-TTS-Fish90",
   "auto_update": true,
   "hooks": {
     "install": "onInstall",

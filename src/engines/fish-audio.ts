@@ -213,7 +213,9 @@ export function createFishAudioAdapter(options?: { fetchImpl?: FetchLike }): Tts
         fetch_impl,
         models ? buildFishAudioModelUrl() : FISH_AUDIO_SPEECH_ENDPOINT,
         { ...init, signal: request.signal },
-        request.timeoutMs,
+        !models && request.model === 's3-pro-free' && request.timeoutMs === 15000
+          ? 90000
+          : request.timeoutMs,
       );
       if (!response.ok) {
         const detail = await readErrorDetail(response, request);
